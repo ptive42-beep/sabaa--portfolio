@@ -1,0 +1,293 @@
+
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6f2344">
+  <meta name="description" content="Sabaa — Creative Portfolio">
+  <title>SABAA — Creative Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="topline"></div>
+
+  <header class="site-header wrap">
+    <a class="brand" href="#home" aria-label="Sabaa home">
+      <span class="brand-mark">S.</span>
+      <span>SABAA<small>CREATIVE PORTFOLIO</small></span>
+    </a>
+
+    <nav>
+      <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="#work" data-en="Selected work" data-ar="أعمال مختارة">Selected work</a>
+      <a href="#about" data-en="About" data-ar="من أنا">About</a>
+    <a href="https://wa.me/962797078843" data-en="Contact" data-ar="تواصل" onclick="window.open(this.href,'_blank'); return false;">Contact</a>
+    </nav>
+
+    <button class="lang-btn" id="langToggle" aria-label="Switch language">عربي</button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero wrap" id="home">
+
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span></span>
+          <span data-en="INDEPENDENT CREATIVE PORTFOLIO" data-ar="معرض أعمال إبداعي مستقل">INDEPENDENT CREATIVE PORTFOLIO</span>
+        </p>
+
+        <h1>
+          <span data-en="Ideas with" data-ar="أفكار بروح">Ideas with</span>
+          <br>
+          <em data-en="a signature." data-ar="خاصة.">a signature.</em>
+        </h1>
+
+        <p class="hero-intro"
+          data-en="I'm Sabaa — a creative mind working across visual design, digital content and web experiences. I turn ideas into thoughtful visuals with a clear point of view."
+          data-ar="أنا سبأ — أعمل في التصميم البصري وصناعة المحتوى الرقمي وتجارب الويب. أحوّل الأفكار إلى أعمال مدروسة تحمل بصمة واضحة وشخصية مستقلة.">
+          I'm Sabaa — a creative mind working across visual design, digital content and web experiences. I turn ideas into thoughtful visuals with a clear point of view.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button primary" href="#work" data-en="Explore my work ↗" data-ar="اكتشف أعمالي ↗">Explore my work ↗</a>
+          <a class="text-link" href="#about" data-en="A little about me" data-ar="تعرّف عليّ">A little about me</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract pink and burgundy artwork">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-disc"></div>
+        <div class="art-ribbon"></div>
+
+        <div class="art-caption">
+          <span>CREATIVITY / 01</span>
+          <span>DESIGN · CONTENT · WEB</span>
+        </div>
+
+        <div class="hero-stamp">S<span>✳</span></div>
+      </div>
+
+      <div class="hero-bottom">
+        <span data-en="BASED IN JORDAN · AVAILABLE WORLDWIDE" data-ar="الأردن · متاحة للعمل عن بُعد">BASED IN JORDAN · AVAILABLE WORLDWIDE</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+
+    </section>
+
+    <!-- INTRO BAND -->
+    <section class="intro-band">
+      <div class="wrap band-inner">
+        <span class="band-star">✳</span>
+        <p data-en="A thoughtful mix of creativity, strategy and detail." data-ar="مزيج مدروس من الإبداع، والرؤية، والاهتمام بالتفاصيل.">A thoughtful mix of creativity, strategy and detail.</p>
+        <span class="band-note">SABAA / 2026</span>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work-section wrap" id="work">
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">
+            <span></span>
+            <span data-en="A SELECTION OF WHAT I DO" data-ar="مختارات من أعمالي">A SELECTION OF WHAT I DO</span>
+          </p>
+
+          <h2 data-en="Selected <em>work.</em>" data-ar="أعمال <em>مختارة.</em>">Selected <em>work.</em></h2>
+        </div>
+
+        <p class="section-desc"
+          data-en="A growing collection of visual ideas, digital stories and creative solutions."
+          data-ar="مجموعة متجددة من الأفكار البصرية والقصص الرقمية والحلول الإبداعية.">
+          A growing collection of visual ideas, digital stories and creative solutions.
+        </p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all" data-en="All work" data-ar="كل الأعمال">All work</button>
+        <button class="filter" data-filter="design" data-en="Visual design" data-ar="التصميم">Visual design</button>
+        <button class="filter" data-filter="video" data-en="Video & reels" data-ar="الفيديو والريلز">Video & reels</button>
+        <button class="filter" data-filter="social" data-en="Social media" data-ar="السوشيال ميديا">Social media</button>
+        <button class="filter" data-filter="web" data-en="Web & digital" data-ar="الويب والرقمي">Web & digital</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+
+      <p class="work-note"
+        data-en="Selected examples and personal projects. More work can be added as the portfolio grows."
+        data-ar="نماذج مختارة ومشاريع شخصية. يمكن إضافة المزيد من الأعمال كلما تطور المعرض.">
+        Selected examples and personal projects. More work can be added as the portfolio grows.
+      </p>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+      <div class="wrap about-layout">
+
+        <div class="about-art">
+          <div class="about-frame">
+            <div class="portrait-placeholder">
+  <img src="assets/sabaa.jpg" alt="Sabaa" class="portrait-image">
+  <span class="portrait-caption">A CREATIVE MIND<br>WITH A POINT OF VIEW</span>
+</div>
+          </div>
+
+          <span class="about-spark">✳</span>
+          <span class="about-index">ABOUT / 01</span>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow light">
+            <span></span>
+            <span data-en="THE PERSON BEHIND THE WORK" data-ar="الشخص خلف هذه الأعمال">THE PERSON BEHIND THE WORK</span>
+          </p>
+
+          <h2 data-en="Hello, I'm <em>Sabaa.</em>" data-ar="مرحباً، أنا <em>سبأ.</em>">Hello, I'm <em>Sabaa.</em></h2>
+
+          <p
+            data-en="I’m a creative and digitally curious professional with a background in information security and network engineering. My work brings together design, content creation and technology — with a love for clear ideas, thoughtful details and continuous learning."
+            data-ar="أنا شخصية إبداعية وشغوفة بالعالم الرقمي، بخلفية أكاديمية في أمن المعلومات وهندسة الشبكات. أجمع في عملي بين التصميم وصناعة المحتوى والتقنية، وأهتم بالأفكار الواضحة والتفاصيل المدروسة والتعلّم المستمر.">
+            I’m a creative and digitally curious professional with a background in information security and network engineering. My work brings together design, content creation and technology — with a love for clear ideas, thoughtful details and continuous learning.
+          </p>
+
+          <p class="about-small"
+            data-en="Curious by nature. Creative by choice. Always evolving."
+            data-ar="فضول يقودني، وإبداع يعبّر عني، وتطور لا يتوقف.">
+            Curious by nature. Creative by choice. Always evolving.
+          </p>
+
+          <a class="button outline-light" href="#contact" data-en="Let's connect ↗" data-ar="لنتواصل ↗">Let's connect ↗</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services wrap">
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">
+            <span></span>
+            <span data-en="WHERE CREATIVITY MEETS PURPOSE" data-ar="حيث يلتقي الإبداع بالهدف">WHERE CREATIVITY MEETS PURPOSE</span>
+          </p>
+
+          <h2 data-en="What I bring <em>to the table.</em>" data-ar="ما أقدّمه <em>بشغف.</em>">What I bring <em>to the table.</em></h2>
+        </div>
+      </div>
+
+      <div class="service-list">
+
+        <div>
+          <span>01</span>
+          <h3 data-en="Visual design" data-ar="التصميم البصري">Visual design</h3>
+          <p data-en="Visual identities, advertising designs and polished layouts." data-ar="هويات بصرية وتصاميم إعلانية وتنسيقات متقنة.">Visual identities, advertising designs and polished layouts.</p>
+          <b>↗</b>
+        </div>
+
+        <div>
+          <span>02</span>
+          <h3 data-en="Digital content" data-ar="المحتوى الرقمي">Digital content</h3>
+          <p data-en="Reels, video editing and creative storytelling." data-ar="ريلز ومونتاج فيديو وسرد قصصي إبداعي.">Reels, video editing and creative storytelling.</p>
+          <b>↗</b>
+        </div>
+
+        <div>
+          <span>03</span>
+          <h3 data-en="Social media" data-ar="إدارة التواصل الاجتماعي">Social media</h3>
+          <p data-en="Content planning, performance insights and audience-focused ideas." data-ar="تخطيط المحتوى وقراءة الأداء وأفكار تركز على الجمهور.">Content planning, performance insights and audience-focused ideas.</p>
+          <b>↗</b>
+        </div>
+
+        <div>
+          <span>04</span>
+          <h3 data-en="Web & technology" data-ar="الويب والتقنية">Web & technology</h3>
+          <p data-en="Responsive web experiences and practical digital solutions." data-ar="تجارب ويب متجاوبة وحلول رقمية عملية.">Responsive web experiences and practical digital solutions.</p>
+          <b>↗</b>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-inner">
+
+        <p class="eyebrow light">
+          <span></span>
+          <span data-en="HAVE A PROJECT IN MIND?" data-ar="هل لديك مشروع في بالك؟">HAVE A PROJECT IN MIND?</span>
+        </p>
+
+        <h2 data-en="Let's create<br><em>something meaningful.</em>" data-ar="لنصنع معاً<br><em>شيئاً يستحق.</em>">
+          Let's create<br><em>something meaningful.</em>
+        </h2>
+
+        <a class="button pale" href="https://www.instagram.com/nextvor.app/" target="_blank" rel="noopener" data-en="Get in touch ↗" data-ar="تواصل معي ↗">Get in touch ↗</a>
+
+        <div class="contact-decoration">S.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer wrap">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">S.</span>
+      <span>SABAA<small>CREATIVE PORTFOLIO</small></span>
+    </a>
+
+    <span data-en="Independent creative portfolio · Jordan" data-ar="معرض أعمال إبداعي مستقل · الأردن">Independent creative portfolio · Jordan</span>
+
+    <span>© 2026 SABAA</span>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div class="project-modal" id="projectModal" hidden role="dialog" aria-modal="true" aria-label="Project gallery">
+
+    <div class="modal-panel">
+
+      <button id="closeModal" type="button" aria-label="Close project">✕</button>
+
+      <h3 id="modalTitle"></h3>
+
+      <div class="modal-image-wrap">
+        <img id="modalImage" alt="Project slide">
+
+        <video
+          id="modalVideo"
+          controls
+          playsinline
+          preload="metadata"
+          style="display:none; width:100%; max-height:75vh; object-fit:contain; background:#0b1226;">
+        </video>
+      </div>
+
+      <div class="modal-controls">
+        <button id="prevSlide" type="button" aria-label="Previous slide">←</button>
+
+        <span id="modalCount"></span>
+
+        <button id="nextSlide" type="button" aria-label="Next slide">→</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الموقع الرسمي لمكتب المحامي حمزه الطراونه - متخصص في القضايا الجنائية والدفاع أمام المحاكم في المملكة الأردنية الهاشمية.">
+    <title>المحامي حمزه الطراونه | قضايا جنائية - قوة القانون ووضوح الدفاع</title>
+
+    <!-- استدعاء خطوط Google: Cairo للعربية و Playfair Display للعناوين الإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. المتغيرات اللونية والخطوط (CSS Variables & Design System)
+           ========================================================================== */
+        :root {
+            --bg-primary: #07111F;        /* كحلي داكن جداً */
+            --bg-secondary: #0C1B2D;      /* أزرق ليلي */
+            --bg-card: rgba(12, 27, 45, 0.72);
+            --gold-primary: #C9A86A;      /* ذهبي فاخر */
+            --gold-light: #E2C792;        /* ذهبي فاتح للإضاءة */
+            --gold-dim: rgba(201, 168, 106, 0.18);
+            --text-ivory: #F8F6F0;        /* أبيض عاجي */
+            --text-muted: #A9B5C7;        /* رمادي مزرق للنصوص الثانوية */
+            --border-subtle: rgba(201, 168, 106, 0.22);
+            --font-ar: 'Cairo', sans-serif;
+            --font-en: 'Playfair Display', serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --container-max: 1220px;
+        }
+
+        /* ==========================================================================
+           2. التهيئة العامة (Reset & Base Styles)
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-ivory);
+            font-family: var(--font-ar);
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            line-height: 1.75;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .en-subtitle {
+            font-family: var(--font-en);
+            color: var(--gold-primary);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==========================================================================
+           3. الخلفية السينمائية المتحركة (Cinematic Background & Canvas Particles)
+           ========================================================================== */
+        .cinematic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 20%, #0e223b 0%, #07111F 60%, #040a12 100%);
+        }
+
+        /* هالات ضوئية ناعمة تتحرك ببطء */
+        .ambient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.35;
+            animation: floatGlow 18s ease-in-out infinite alternate;
+        }
+
+        .glow-1 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(201, 168, 106, 0.25), transparent 70%);
+            top: -10%;
+            right: -5%;
+        }
+
+        .glow-2 {
+            width: 650px;
+            height: 650px;
+            background: radial-gradient(circle, rgba(22, 54, 92, 0.55), transparent 70%);
+            bottom: -15%;
+            left: -10%;
+            animation-delay: -6s;
+        }
+
+        .glow-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201, 168, 106, 0.14), transparent 70%);
+            top: 45%;
+            left: 35%;
+            animation-duration: 24s;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, 30px) scale(1.08); }
+            100% { transform: translate(30px, -25px) scale(0.96); }
+        }
+
+        /* طبقة النقاط الذهبية المتحركة عبر Canvas */
+        #gold-particles {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           4. شريط التنقل العلوي (Navigation Bar)
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: var(--transition-smooth);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: rgba(7, 17, 31, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .brand-monogram {
+            width: 46px;
+            height: 46px;
+            border: 1.5px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--gold-primary);
+            position: relative;
+            background: rgba(201, 168, 106, 0.06);
+        }
+
+        .brand-monogram::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(201, 168, 106, 0.35);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-ivory);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.78rem;
+            color: var(--gold-primary);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-ivory);
+            position: relative;
+            padding: 0.3rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-primary);
+            transition: width 0.35s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.4rem;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary) !important;
+            border-radius: 3px;
+            font-weight: 700;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-primary);
+            color: var(--bg-primary) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-primary);
+            font-size: 1.5rem;
+            padding: 0.35rem 0.7rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           5. القسم الرئيسي (Hero Section)
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8.5rem 0 5rem;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1.1rem;
+            background: rgba(201, 168, 106, 0.1);
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold-primary);
+        }
+
+        .hero-badge span {
+            font-size: 0.88rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .hero-name {
+            font-size: clamp(2.3rem, 4.5vw, 3.8rem);
+            font-weight: 800;
+            color: var(--text-ivory);
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-name span {
+            color: var(--gold-primary);
+        }
+
+        .hero-slogan {
+            font-size: clamp(1.35rem, 2.5vw, 2rem);
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 1.4rem;
+            padding-right: 1rem;
+            border-right: 3px solid var(--gold-primary);
+        }
+
+        .hero-desc {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin-bottom: 2.4rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            padding: 0.95rem 2.1rem;
+            font-family: var(--font-ar);
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #C9A86A 0%, #B38E4A 100%);
+            color: #07111F;
+            border: 1px solid var(--gold-primary);
+            box-shadow: 0 8px 25px rgba(201, 168, 106, 0.25);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(201, 168, 106, 0.42);
+            background: linear-gradient(135deg, #D9BA7E 0%, #C9A86A 100%);
+        }
+
+        .btn-outline {
+            background: rgba(12, 27, 45, 0.65);
+            color: var(--text-ivory);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+            transform: translateY(-3px);
+            background: rgba(201, 168, 106, 0.08);
+        }
+
+        /* العنصر البصري الفاخر: ميزان العدالة المعماري */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .justice-emblem-card {
+            width: 100%;
+            max-width: 410px;
+            aspect-ratio: 4 / 5;
+            background: linear-gradient(160deg, rgba(12, 27, 45, 0.9) 0%, rgba(7, 17, 31, 0.95) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .justice-emblem-card::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(201, 168, 106, 0.18);
+            pointer-events: none;
+        }
+
+        .scale-svg-wrapper {
+            width: 210px;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .scale-ring {
+            position: absolute;
+            inset: 0;
+            border: 1px dashed rgba(201, 168, 106, 0.35);
+            border-radius: 50%;
+            animation: rotateSlow 35s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .scale-beam-group {
+            transform-origin: 100px 64px;
+            animation: balanceSway 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes balanceSway {
+            0% { transform: rotate(-2.5deg); }
+            100% { transform: rotate(2.5deg); }
+        }
+
+        .emblem-caption {
+            text-align: center;
+        }
+
+        .emblem-caption .en-title {
+            font-family: var(--font-en);
+            font-size: 1.15rem;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            margin-bottom: 0.4rem;
+        }
+
+        .emblem-caption p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           6. التنسيق العام للأقسام (Sections Common Layout)
+           ========================================================================== */
+        section {
+            padding: 6rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            color: var(--text-ivory);
+            margin-bottom: 0.9rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 0.6rem auto 1.2rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+        }
+
+        /* تأثيرات الظهور التدريجي عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           7. قسم نبذة عن المحامي (About Section)
+           ========================================================================== */
+        .about-section {
+            background: linear-gradient(180deg, rgba(12, 27, 45, 0.35) 0%, rgba(7, 17, 31, 0.6) 100%);
+            border-top: 1px solid rgba(201, 168, 106, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 106, 0.1);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.65rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            color: var(--text-ivory);
+            opacity: 0.92;
+            margin-bottom: 1.2rem;
+            font-size: 1.04rem;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+
+        .pillar-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-right: 4px solid var(--gold-primary);
+            padding: 1.4rem 1.6rem;
+            border-radius: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .pillar-box:hover {
+            transform: translateX(-6px);
+            border-color: var(--gold-primary);
+            background: rgba(15, 34, 56, 0.9);
+        }
+
+        .pillar-box h4 {
+            color: var(--gold-light);
+            font-size: 1.12rem;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .pillar-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* ==========================================================================
+           8. قسم الخدمات القانونية (Legal Services)
+           ========================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 2.2rem 1.8rem;
+            position: relative;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gold-primary);
+            transition: width 0.45s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 168, 106, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+            background: rgba(14, 32, 54, 0.92);
+        }
+
+        .service-card:hover::before {
+            width: 100%;
+        }
+
+        .service-num {
+            font-family: var(--font-en);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: rgba(201, 168, 106, 0.45);
+            margin-bottom: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .service-card:hover .service-num {
+            color: var(--gold-primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            color: var(--text-ivory);
+            margin-bottom: 0.85rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           9. قسم لماذا تختارنا؟ (Why Choose Us)
+           ========================================================================== */
+        .why-section {
+            background: rgba(12, 27, 45, 0.4);
+            border-top: 1px solid rgba(201, 168, 106, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 106, 0.1);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .why-card {
+            background: linear-gradient(180deg, rgba(12, 27, 45, 0.85) 0%, rgba(7, 17, 31, 0.9) 100%);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-primary);
+        }
+
+        .why-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 1.3rem;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            background: rgba(201, 168, 106, 0.08);
+            transition: var(--transition-smooth);
+        }
+
+        .why-card:hover .why-icon {
+            background: var(--gold-primary);
+            color: var(--bg-primary);
+        }
+
+        .why-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-ivory);
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+        }
+
+        .why-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           10. قسم آلية العمل (Work Methodology)
+           ========================================================================== */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2.4rem 2rem;
+            border-radius: 6px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .process-step:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+        }
+
+        .step-badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            background: var(--gold-dim);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 3px;
+            margin-bottom: 1.2rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.28rem;
+            color: var(--text-ivory);
+            margin-bottom: 0.8rem;
+        }
+
+        .process-step p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        /* ==========================================================================
+           11. قسم التواصل ونموذج واتساب (Contact Section)
+           ========================================================================== */
+        .contact-section {
+            background: linear-gradient(180deg, rgba(7, 17, 31, 0.5) 0%, rgba(12, 27, 45, 0.85) 100%);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.15fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2.4rem;
+            border-radius: 6px;
+        }
+
+        .contact-info-card h3 {
+            font-size: 1.45rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-info-card > p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid rgba(201, 168, 106, 0.12);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            background: rgba(201, 168, 106, 0.06);
+        }
+
+        .info-details span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-details p {
+            color: var(--text-ivory);
+            font-size: 0.98rem;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .info-details p.rtl-text {
+            direction: rtl;
+        }
+
+        /* نموذج التواصل */
+        .contact-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2.5rem;
+            border-radius: 6px;
+            backdrop-filter: blur(12px);
+        }
+
+        .form-group {
+            margin-bottom: 1.35rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-ivory);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(7, 17, 31, 0.85);
+            border: 1px solid rgba(201, 168, 106, 0.28);
+            border-radius: 4px;
+            color: var(--text-ivory);
+            font-family: var(--font-ar);
+            font-size: 0.96rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.14);
+        }
+
+        textarea.form-control {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .form-note {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-message {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 4px;
+            font-size: 0.92rem;
+            background: rgba(201, 168, 106, 0.14);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+        }
+
+        /* ==========================================================================
+           12. التذييل (Footer)
+           ========================================================================== */
+        footer {
+            background: #040B14;
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.5rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .footer-brand strong {
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 0.2rem;
+        }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* ==========================================================================
+           13. التجاوب مع مختلف الشاشات (Responsive Design)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .justice-emblem-card {
+                max-width: 340px;
+                aspect-ratio: auto;
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 74px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 74px);
+                background: rgba(7, 17, 31, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 1.8rem;
+                transition: right 0.4s ease;
+                border-top: 1px solid var(--border-subtle);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .services-grid,
+            .why-grid,
+            .process-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         الخلفية السينمائية المتحركة + طبقة النقاط الذهبية (Canvas)
+         ====================================================================== -->
+    <div class="cinematic-bg" aria-hidden="true">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+        <div class="ambient-glow glow-3"></div>
+    </div>
+    <canvas id="gold-particles" aria-hidden="true"></canvas>
+
+    <!-- ======================================================================
+         شريط التنقل العلوي (Header & Navigation)
+         ====================================================================== -->
+    <header id="navbar">
+        <div class="container nav-wrapper">
+            <a href="#home" class="brand-logo" aria-label="الرئيسية - المحامي  حمزه الطراونه ">
+                <div class="brand-monogram">HT</div>
+                <div class="brand-text">
+                    <h1> المحامي حمزه الطراونه</h1>
+                    <span>قضايا جنائية | Criminal Defense</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#about">نبذة عن المحامي</a></li>
+                    <li><a href="#services">الخدمات القانونية</a></li>
+                    <li><a href="#why-us">لماذا تختارنا؟</a></li>
+                    <li><a href="#process">آلية العمل</a></li>
+                    <li><a href="#contact" class="nav-cta">طلب استشارة</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================================================================
+             1. الصفحة الرئيسية (Hero Section)
+             ================================================================== -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        <span>مكتب محاماة متخصص بالقضايا الجنائية — المملكة الأردنية الهاشمية</span>
+                    </div>
+
+                    <span class="en-subtitle">Criminal Defense & Legal Representation</span>
+                    <h2 class="hero-name">المحامي <span>حمزه الطراونه </span></h2>
+                    <p class="hero-slogan">«قوة القانون، ووضوح الدفاع»</p>
+
+                    <p class="hero-desc">
+                        تمثيل قانوني رفيع المستوى ودفاع جنائي متكامل يقوم على التحليل الدقيق لوقائع الدعوى، 
+                        وفحص الأدلة والإجراءات الجزائية بأعلى درجات المهنية والسرية، لحماية الحقوق وصون الضمانات القانونية أمام كافة المحاكم.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-gold">
+                            <span>طلب استشارة قانونية</span>
+                            <span>←</span>
+                        </a>
+                        <a href="#services" class="btn btn-outline">
+                            <span>استعراض الخدمات</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- العنصر البصري الفاخر المستوحى من ميزان العدالة -->
+                <div class="hero-visual reveal">
+                    <div class="justice-emblem-card">
+                        <span class="en-subtitle" style="margin-bottom: 0;">JUSTITIA & DEFENSIO</span>
+
+                        <div class="scale-svg-wrapper">
+                            <div class="scale-ring"></div>
+                            <svg width="190" height="190" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ميزان العدالة">
+                                <!-- العمود المركزي والقاعدة -->
+                                <path d="M100 32V164" stroke="#C9A86A" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M68 164H132" stroke="#C9A86A" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M56 172H144" stroke="#E2C792" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="100" cy="30" r="5" fill="#C9A86A"/>
+                                <circle cx="100" cy="64" r="6" fill="#07111F" stroke="#C9A86A" stroke-width="2.5"/>
+
+                                <!-- ذراع الميزان والكفتان -->
+                                <g class="scale-beam-group">
+                                    <path d="M40 64H160" stroke="#E2C792" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- الكفة اليسرى -->
+                                    <path d="M40 64L24 108H56L40 64Z" stroke="#C9A86A" stroke-width="1.6" fill="rgba(201,168,106,0.08)"/>
+                                    <path d="M20 108C20 118 60 118 60 108H20Z" fill="#C9A86A"/>
+                                    <!-- الكفة اليمنى -->
+                                    <path d="M160 64L144 108H176L160 64Z" stroke="#C9A86A" stroke-width="1.6" fill="rgba(201,168,106,0.08)"/>
+                                    <path d="M140 108C140 118 180 118 180 108H140Z" fill="#C9A86A"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="emblem-caption">
+                            <div class="en-title">Hamza Tarawneh</div>
+                            <p>الحق يُصان بالحجة، والعدالة تُبنى على الدقة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             2. نبذة عن المحامي (About Section)
+             ================================================================== -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="en-subtitle">About The Counsel</span>
+                    <h2 class="section-title">نبذة عن المحامي</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">رؤية قانونية راسخة تجمع بين العمق التشريعي والدقة الإجرائية في القضايا الجنائية</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-content reveal">
+                        <h3>التزام مهني صارم في أصعب المراحل القانونية</h3>
+                        <p>
+                            يختص مكتب <strong>المحامي محمد الضمور</strong> في القضايا الجنائية والجزائية، حيث تتطلب طبيعة هذا التخصص أعلى مستويات اليقظة القانونية، والقدرة على تفكيك ملفات الدعاوى وتحليل كل قرينة وإجراء وفق أحكام القانون.
+                        </p>
+                        <p>
+                            نؤمن بأن الدفاع الجنائي الفعّال يبدأ من اللحظة الأولى لدراسة القضية، عبر قراءة متأنية لأوراق التحقيق، وتحديد مواطن القوة والدفوع القانونية الجوهرية، وبناء استراتيجية دفاع واضحة تحفظ كرامة الموكل وحقوقه الدستورية والقانونية.
+                        </p>
+                    </div>
+
+                    <div class="about-pillars reveal">
+                        <div class="pillar-box">
+                            <h4>الثقة والمصداقية المطلقة</h4>
+                            <p>تقديم تقييم قانوني صريح وواقعي لموقف القضية دون تهويل أو وعود غير مبنية على أسس قانونية.</p>
+                        </div>
+                        <div class="pillar-box">
+                            <h4>السرية التامة والخصوصية</h4>
+                            <p>حماية كاملة لكافة المعلومات والوثائق المتعلقة بالموكلين وملفاتهم وفق أعراف وأخلاقيات مهنة المحاماة.</p>
+                        </div>
+                        <div class="pillar-box">
+                            <h4>الاهتمام بأدق التفاصيل</h4>
+                            <p>فحص محاضر التحقيق، التواريخ، الإجراءات الشكلية والموضوعية، والأدلة الفنية بدقة متناهية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             3. الخدمات القانونية (Legal Services)
+             ================================================================== -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="en-subtitle">Practice Areas</span>
+                    <h2 class="section-title">الخدمات القانونية</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">نطاق متكامل من الخدمات المتخصصة في الدفاع الجنائي والتمثيل القضائي</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-num">01</div>
+                            <h3>الدفاع في القضايا الجنائية</h3>
+                            <p>تولي الدفاع في مختلف القضايا الجزائية والجنائية، وإعداد استراتيجيات المرافعة والدفوع القانونية الهادفة لإثبات البراءة أو تخفيف المسؤولية الجزائية.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-num">02</div>
+                            <h3>الاستشارات القانونية</h3>
+                            <p>تقديم استشارات قانونية متخصصة ودقيقة للأفراد والشركات حول الموقف الجزائي، وتوضيح الحقوق والالتزامات والخطوات القانونية الواجب اتباعها.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-num">03</div>
+                            <h3>متابعة التحقيقات</h3>
+                            <p>الحضور والمتابعة القانونية في مراحل التحقيق الأولي وأمام الجهات المختصة والنيابة العامة لضمان سلامة الإجراءات وصون ضمانات الدفاع.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-num">04</div>
+                            <h3>دراسة الملفات والأدلة</h3>
+                            <p>مراجعة شاملة لملفات القضايا الجنائية، وتحليل الأدلة والبينات والشهادات والتقارير الفنية لكشف الثغرات الإجرائية والموضوعية.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-num">05</div>
+                            <h3>التمثيل أمام المحاكم</h3>
+                            <p>التمثيل القانوني والمرافعة أمام مختلف درجات المحاكم الجزائية (الصلح، البداية، الجنايات، الاستئناف، والتمييز) بكفاءة واقتدار.</p>
+                        </div>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div>
+                            <div class="service-num">06</div>
+                            <h3>صياغة اللوائح والطلبات القانونية</h3>
+                            <p>إعداد وصياغة لوائح الدفاع، مرافعات الختام، طلبات إخلاء السبيل بالكفالة، ولوائح الطعن بالاستئناف والتمييز بأسلوب قانوني رصين.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             4. لماذا تختارنا؟ (Why Choose Us)
+             ================================================================== -->
+        <section id="why-us" class="why-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="en-subtitle">Core Values</span>
+                    <h2 class="section-title">لماذا تختارنا؟</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">معايير مهنية ثابتة تضع مصلحة الموكل وسيادة القانون في مقدمة الأولويات</p>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card reveal">
+                        <div class="why-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </div>
+                        <h3>الاهتمام بكل قضية</h3>
+                        <p>نمنح كل ملف قضائي عناية شخصية ومباشرة، بعيداً عن النمطية، لضمان بناء دفاع مخصص يناسب ظروف كل دعوى.</p>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <div class="why-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>السرية والخصوصية</h3>
+                        <p>التزام صارم بحماية أسرار الموكلين وبياناتهم الشخصية والقانونية في كافة مراحل التواصل والتقاضي.</p>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <div class="why-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        </div>
+                        <h3>الوضوح في شرح الإجراءات</h3>
+                        <p>نبسّط المسارات القانونية للموكل ونطلعه بشفافية تامة على الخيارات المتاحة والمآلات القانونية المحتملة.</p>
+                    </div>
+
+                    <div class="why-card reveal">
+                        <div class="why-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3>المتابعة القانونية</h3>
+                        <p>مواكبة مستمرة لجلسات المحاكمة والقرارات القضائية وإبلاغ الموكل بكل مستجد أولاً بأول.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             5. آلية العمل (Work Process)
+             ================================================================== -->
+        <section id="process">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="en-subtitle">Methodology</span>
+                    <h2 class="section-title">آلية العمل</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">منهجية عمل منظمة تبدأ بالفهم العميق وتنتهي بالمرافعة المحكمة</p>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-step reveal">
+                        <span class="step-badge">المرحلة الأولى</span>
+                        <h3>الاستماع إلى تفاصيل القضية</h3>
+                        <p>عقد جلسة استماع سرية ومفصلة لفهم كافة الوقائع والملابسات والاطلاع على المستندات الأولية المتوفرة لدى الموكل.</p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <span class="step-badge">المرحلة الثانية</span>
+                        <h3>دراسة الملف وتقييم الموقف</h3>
+                        <p>تحليل ملف الدعوى والأدلة وفق النصوص القانونية والاجتهادات القضائية، ووضع خطة الدفاع المناسبة وشرحها للموكل بوضوح.</p>
+                    </div>
+
+                    <div class="process-step reveal">
+                        <span class="step-badge">المرحلة الثالثة</span>
+                        <h3>متابعة الإجراءات القانونية</h3>
+                        <p>مباشرة التمثيل القانوني، وتقديم الطلبات واللوائح، وحضور جلسات التحقيق والمحاكمة ومتابعة القضية حتى صدور الحكم القطعي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             6. قسم التواصل ونموذج الإرسال إلى واتساب (Contact Section)
+             ================================================================== -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="en-subtitle">Contact & Consultation</span>
+                    <h2 class="section-title">التواصل وطلب استشارة</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">تواصل معنا بسرية تامة لحجز موعد أو إرسال تفاصيل استشارتك القانونية مباشرة</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- بيانات التواصل (مُهيأة لإضافة البيانات الحقيقية لاحقاً دون أرقام وهمية) -->
+                    <div class="contact-info-card reveal">
+                        <h3>معلومات المكتب</h3>
+                        <p>يسعدنا استقبال استفساراتكم القانونية وتنسيق المواعيد عبر القنوات الرسمية التالية:</p>
+
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div class="info-details">
+                                    <span>رقم الهاتف</span>
+                                    <p class="rtl-text">[يُضاف رقم الهاتف الرسمي هنا]</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                </div>
+                                <div class="info-details">
+                                    <span>واتساب المكتب</span>
+                                    <p class="rtl-text">[يُضاف رقم الواتساب المعتمد هنا]</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <div class="info-details">
+                                    <span>البريد الإلكتروني</span>
+                                    <p class="rtl-text">[يُضاف البريد الإلكتروني الرسمي هنا]</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div class="info-details">
+                                    <span>عنوان المكتب</span>
+                                    <p class="rtl-text">[يُضاف عنوان المكتب التفصيلي - الأردن]</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- نموذج التواصل المرتبط بواتساب -->
+                    <div class="contact-form-card reveal">
+                        <form id="whatsappForm" novalidate>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="clientName">الاسم الكامل *</label>
+                                    <input type="text" id="clientName" class="form-control" placeholder="أدخل اسمك الكريم" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="clientPhone">رقم الهاتف للتواصل *</label>
+                                    <input type="tel" id="clientPhone" class="form-control" placeholder="أدخل رقم هاتفك" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="serviceType">نوع الخدمة القانونية المطلوبة</label>
+                                <select id="serviceType" class="form-control">
+                                    <option value="الدفاع في قضية جنائية">الدفاع في قضية جنائية</option>
+                                    <option value="طلب استشارة قانونية">طلب استشارة قانونية</option>
+                                    <option value="متابعة تحقيقات">متابعة تحقيقات</option>
+                                    <option value="دراسة ملف وأدلة">دراسة ملف وأدلة</option>
+                                    <option value="تمثيل أمام المحاكم">تمثيل أمام المحاكم</option>
+                                    <option value="صياغة لوائح وطلبات قانونية">صياغة لوائح وطلبات قانونية</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="caseSummary">ملخص الاستشارة أو الموضوع *</label>
+                                <textarea id="caseSummary" class="form-control" placeholder="اكتب نبذة مختصرة عن موضوع الاستشارة (تُعامل كافة البيانات بسرية تامة)..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-gold" style="width: 100%;">
+                                <span>إرسال الطلب عبر واتساب</span>
+                                <span>←</span>
+                            </button>
+
+                            <p class="form-note">
+                                <span>🔒</span>
+                                <span>سيتم فتح محادثة واتساب مباشرة برسالة منسقة تتضمن بيانات طلبك.</span>
+                            </p>
+
+                            <div id="formAlert" class="alert-message" role="alert"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         التذييل (Footer)
+         ====================================================================== -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <strong>مكتب المحامي حمزه الطراونه/strong>
+                <p>متخصص في القضايا الجنائية والدفاع أمام المحاكم — المملكة الأردنية الهاشمية</p>
+            </div>
+            <div class="footer-copy">
+                جميع الحقوق محفوظة &copy; <span id="currentYear"></span> المحامي حمزه الطراونه 
+            
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         البرمجة التفاعلية (JavaScript)
+         ====================================================================== -->
+    <script>
+        /* ======================================================================
+           إعدادات المكتب القابلة للتعديل بسهولة لاحقاً
+           ====================================================================== */
+        const LAW_OFFICE_CONFIG = {
+            // ضع رقم الواتساب بصيغة دولية بدون أصفار أو إشارة + (مثال للأردن: 9627XXXXXXXX)
+            whatsappNumber: "962000000000"
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. تحديث السنة تلقائياً في التذييل
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+            // 2. تأثير شريط التنقل عند التمرير وتفعيل الرابط النشط
+            const navbar = document.getElementById("navbar");
+            const navLinks = document.querySelectorAll(".nav-links a:not(.nav-cta)");
+            const sections = document.querySelectorAll("section[id]");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add("scrolled");
+                } else {
+                    navbar.classList.remove("scrolled");
+                }
+
+                let currentId = "";
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    if (window.scrollY >= sectionTop) {
+                        currentId = section.getAttribute("id");
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === `#${currentId}`) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+
+            // 3. قائمة الهاتف المتجاوبة (Mobile Menu Toggle)
+            const menuToggle = document.getElementById("menuToggle");
+            const navList = document.getElementById("navLinks");
+
+            menuToggle.addEventListener("click", () => {
+                const isOpen = navList.classList.toggle("open");
+                menuToggle.setAttribute("aria-expanded", isOpen);
+                menuToggle.textContent = isOpen ? "✕" : "☰";
+            });
+
+            document.querySelectorAll(".nav-links a").forEach(link => {
+                link.addEventListener("click", () => {
+                    navList.classList.remove("open");
+                    menuToggle.setAttribute("aria-expanded", "false");
+                    menuToggle.textContent = "☰";
+                });
+            });
+
+            // 4. تأثيرات الظهور التدريجي للعناصر عند التمرير (Intersection Observer)
+            const revealElements = document.querySelectorAll(".reveal");
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 5. إرسال بيانات نموذج التواصل إلى واتساب
+            const whatsappForm = document.getElementById("whatsappForm");
+            const formAlert = document.getElementById("formAlert");
+
+            whatsappForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById("clientName").value.trim();
+                const phone = document.getElementById("clientPhone").value.trim();
+                const service = document.getElementById("serviceType").value;
+                const summary = document.getElementById("caseSummary").value.trim();
+
+                if (!name || !phone || !summary) {
+                    formAlert.style.display = "block";
+                    formAlert.textContent = "يرجى تعبئة الحقول المطلوبة (الاسم، رقم الهاتف، وملخص الاستشارة) قبل الإرسال.";
+                    return;
+                }
+
+                const message = [
+                    "السلام عليكم ورحمة الله،",
+                    "حضرة المحامي حمزه الطراونه المحترم،",
+                    "",
+                    "*طلب استشارة قانونية عبر الموقع الإلكتروني:*",
+                    `• *الاسم:* ${name}`,
+                    `• *رقم الهاتف:* ${phone}`,
+                    `• *نوع الخدمة:* ${service}`,
+                    `• *تفاصيل الطلب:* ${summary}`
+                ].join("\n");
+
+                const encodedMessage = encodeURIComponent(message);
+                const cleanNumber = LAW_OFFICE_CONFIG.whatsappNumber.replace(/\D/g, "");
+
+                if (!cleanNumber || cleanNumber === "962000000000") {
+                    formAlert.style.display = "block";
+                    formAlert.innerHTML = "تم تجهيز رسالتك بنجاح. <strong>ملاحظة للمطور/المالك:</strong> يرجى إدخال رقم واتساب المكتب الفعلي في متغير <code>LAW_OFFICE_CONFIG.whatsappNumber</code> لتفعيل التحويل المباشر.";
+                    return;
+                }
+
+                formAlert.style.display = "none";
+                const whatsappURL = `https://wa.me/${cleanNumber}?text=${encodedMessage}`;
+                window.open(whatsappURL, "_blank", "noopener,noreferrer");
+            });
+
+            // 6. تحريك النقاط الذهبية في الخلفية (Gold Particles Canvas)
+            initGoldParticles();
+        });
+
+        function initGoldParticles() {
+            const canvas = document.getElementById("gold-particles");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            let width, height, particles;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            class GoldParticle {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.radius = Math.random() * 1.8 + 0.5;
+                    this.speedY = -(Math.random() * 0.35 + 0.1);
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.alpha = Math.random() * 0.55 + 0.15;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -10) {
+                        this.y = height + 10;
+                        this.x = Math.random() * width;
+                    }
+                    if (this.x < -10) this.x = width + 10;
+                    if (this.x > width + 10) this.x = -10;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(201, 168, 106, ${this.alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                const count = Math.min(Math.floor((width * height) / 22000), 65);
+                particles = Array.from({ length: count }, () => new GoldParticle());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener("resize", init);
+            init();
+            animate();
+        }
+    </script>
+</body>
+</html>
